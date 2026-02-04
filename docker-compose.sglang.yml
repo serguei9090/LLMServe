@@ -1,0 +1,31 @@
+services:
+  sglang:
+    image: lmsysorg/sglang:latest
+    container_name: sglang-server
+    runtime: nvidia
+    shm_size: '32gb'
+    ports:
+      - "21000:30000"
+    ipc: host  # Critical for high-speed memory access
+    environment:
+      - HF_TOKEN=${HF_TOKEN}
+      - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN}
+      - MODEL_PATH=${MODEL_PATH}
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    # Optimized for 12GB VRAM
+    command: >
+      python3 -m sglang.launch_server
+      --model-path ${MODEL_PATH}
+      --host 0.0.0.0
+      --port 30000
+      --mem-fraction-static 0.95
+      --context-length 2048
+      --trust-remote-code
