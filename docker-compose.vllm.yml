@@ -2,7 +2,7 @@ services:
   vllm:
     image: vllm/vllm-openai:latest
     container_name: vllm-server
-    runtime: nvidia
+    ipc: host
     ports:
       - "8000:8000"
     environment:
@@ -20,6 +20,6 @@ services:
     # Optimized for 12GB VRAM
     command: >
       --model ${MODEL_PATH}
-      --gpu-memory-utilization 0.95
+      --gpu-memory-utilization 0.9
       --max-model-len 4096
       --trust-remote-code
