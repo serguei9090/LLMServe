@@ -19,27 +19,34 @@ uv sync
 
 ## 2. Environment Configuration
 
-Create a `.env` file in the root directory and add your Hugging Face token:
+Create a `.env` file in the root directory. You can copy the example content below:
 
 ```env
 HF_TOKEN=your_token_here
+HUGGING_FACE_HUB_TOKEN=your_token_here
+
+# Active Model Selection
+# Recommended for 12GB VRAM: Qwen/Qwen2.5-3B-Instruct
+MODEL_PATH=Qwen/Qwen2.5-3B-Instruct
 ```
 
 ## 3. Starting the LLM Server
 
-Choose your preferred backend.
+Choose your preferred backend. Both will serve the model specified in `MODEL_PATH`.
 
 ### Option A: vLLM (Standard)
 ```bash
 docker-compose -f docker-compose.vllm.yml up -d
 ```
+*Port: 8000*
 
 ### Option B: SGLang (Fast / Structured)
 ```bash
 docker-compose -f docker-compose.sglang.yml up -d
 ```
+*Port: 21000 (Host) -> 30000 (Container)*
 
-*Note: The first run will download the model weights (~5-8GB).*
+*Note: The first run will download the model weights (~15GB for 7B, ~6GB for 3B).*
 
 ## 4. Running the Clients
 
@@ -49,8 +56,8 @@ python pclient.py
 ```
 
 ### Log Analyzer (AIOps)
-To monitor errors in a log file (e.g., `app.log`):
-1. Uncomment the `tail_and_analyze` line in `logread.py`.
+To scan the `logs/` directory for errors and analyze them with the local LLM:
+1. Ensure your logs are in the `logs/` folder.
 2. Run:
 ```bash
 python logread.py

@@ -4,18 +4,19 @@ The Log Analyzer is an AIOps experiment designed to automate the process of debu
 
 ## How it Works
 
-1. **Log Tailing**: Uses `tail -F` via a subprocess to monitor a specified log file in real-time.
-2. **Error Filtering**: Monitors for lines containing "ERROR" or "CRITICAL".
-3. **Batching**: Collects clusters of errors (default: 5 lines) before triggering analysis.
-4. **LLM Reasoning**: Sends the error cluster to the local LLM with a system prompt casting the model as a "Senior SRE/AIOps assistant".
+## How it Works
+1. **Directory Scan**: Scans the `logs/` directory for all `*.log` files.
+2. **Error Filtering**: Parses files and extracts lines containing "error" (case-insensitive).
+3. **Batching**: Groups common errors into chunks (default: 20 lines) for efficient context window usage.
+4. **LLM Reasoning**: Sends the error cluster to the local LLM (configured in `.env`) with a system prompt casting the model as a "Senior SRE/AIOps assistant".
 5. **Insight Generation**: The LLM identifies the root cause and suggests DevOps fixes.
 
 ## Configuration
 
 In `logread.py`:
-- `client = openai.OpenAI(...)`: Configures the connection to the local server.
-- `batch_size`: Hardcoded to 5 lines.
-- `model`: Defaults to `meta-llama/Llama-3.1-8B-Instruct`.
+- `client = discover_llm_client()`: Auto-discovers SGLang (Port 21000) or vLLM (Port 8000).
+- `MODEL_PATH`: Loaded from `.env` to ensure the analyzer matches the deployed model.
+- `chunk_size`: Defaults to 20 lines per analysis batch.
 
 ## Potential Use Cases
 - Automated alerting triage.

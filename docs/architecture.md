@@ -16,7 +16,7 @@ Python-based clients interact with the serving backends using the OpenAI-compati
 
 ### 3. Deployment Flow
 1. **GPU Runtime**: Utilizes NVIDIA Docker runtime for GPU acceleration.
-2. **Quantization**: Backends are pre-configured with AWQ (4-bit quantization) to fit larger models (like Llama 3.1 8B) into consumer-grade GPUs (e.g., RTX 3060 with 12GB VRAM).
+2. **Model Optimization**: Supports both full precision (BF16) for smaller models (e.g., Qwen 2.5 3B on 12GB VRAM) and quantization (AWQ/GPTQ) for running larger models on limited hardware.
 3. **API Interface**: Both backends expose an OpenAI-compatible REST API, making it easy to swap between them or use standard SDKs.
 
 ## Data Flow
